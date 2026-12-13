@@ -1,0 +1,1 @@
+const PRODUCTS={chirps:{url:'rainfall.html?product=chirps'},era5:{url:'rainfall.html?product=era5land'},imerg:{url:'rainfall.html?product=imerg'}};const ARTWORK={fa:'assets/images/earth-fa.webp',en:'assets/images/earth-en.webp'};

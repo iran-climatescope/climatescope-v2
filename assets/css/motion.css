@@ -1,0 +1,13 @@
+/* Geospatial ambient motion: the artwork stays static; only small light overlays animate. */
+.art-frame{direction:ltr}
+.art-frame .art{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+.city-lights{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.city-light{position:absolute;left:var(--x);top:var(--y-fa);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle,#fffbe7 0%,#fff2bd 10%,#ffca6a 25%,#ffb24c44 43%,transparent 72%);opacity:.08;transform:translate(-50%,-50%) scale(.72);animation:city-twinkle var(--duration) ease-in-out var(--delay) infinite;animation-play-state:paused}
+.city-light.major::before,.city-light.major::after{content:"";position:absolute;inset:46% 3%;background:linear-gradient(90deg,transparent,#ffe9b5a0,transparent);border-radius:50%}
+.city-light.major::after{transform:rotate(90deg)}
+html[lang=en] .city-light{top:var(--y-en)}
+html[lang=en] .city-light.fa-only{display:none}
+.art-frame.motion-active .city-light{animation-play-state:running}
+@keyframes city-twinkle{0%,100%{opacity:.06;transform:translate(-50%,-50%) scale(.72)} 45%{opacity:.83;transform:translate(-50%,-50%) scale(1.35)} 65%{opacity:.36;transform:translate(-50%,-50%) scale(.98)}}
+@media(max-width:720px){.city-light{width:calc(var(--size)*.7);height:calc(var(--size)*.7)}.city-light.desktop-only{display:none}}
+@media(prefers-reduced-motion:reduce){.city-lights{display:none}}
